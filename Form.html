@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>City Xerox – Quotation Form</title>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: #1a3a5c;
+      padding: 16px 32px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.15); border: none; border-radius: 8px;
+      width: 38px; height: 38px; color: #fff; font-size: 20px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: background 0.15s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.28); }
+    .logo-box {
+      width: 40px; height: 40px; background: #f5a623;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .brand-name { font-size: 18px; font-weight: 700; color: #fff; }
+    .brand-sub  { font-size: 11px; color: #a8c4e0; letter-spacing: 1.5px; text-transform: uppercase; }
+    .doc-badge {
+      margin-left: auto; background: #f5a623; color: #1a3a5c;
+      font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px;
+    }
+
+    /* MAIN */
+    main { max-width: 700px; width: 100%; margin: 36px auto; padding: 0 20px 60px; flex: 1; }
+
+    .section-card {
+      background: #fff; border: 1.5px solid #e0e8f0;
+      border-radius: 14px; padding: 24px 28px; margin-bottom: 20px;
+    }
+    .section-heading {
+      font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #1a3a5c;
+      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-heading span { font-size: 18px; }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-bottom: 0;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: #4a6080; margin-bottom: 5px; }
+    input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%; padding: 10px 13px;
+      border: 1.5px solid #d0dce8; border-radius: 8px;
+      font-size: 14px; color: #1a2a3a; background: #f8fbfe;
+      outline: none; transition: border-color 0.15s;
+    }
+    input:focus { border-color: #1a3a5c; background: #fff; }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead tr { background: #1a3a5c; }
+    thead th {
+      padding: 11px 8px; text-align: left;
+      color: #fff; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+    }
+    thead th.right { text-align: right; }
+    tbody tr { border-bottom: 1px solid #e8f0f8; }
+    tbody tr:hover { background: #f5f9ff; }
+    tbody td { padding: 7px 5px; vertical-align: middle; }
+    tbody td input {
+      padding: 7px 8px; font-size: 14px;
+      border: 1.5px solid #d0dce8; border-radius: 7px;
+      background: #f8fbfe; color: #1a2a3a; width: 100%;
+      outline: none; transition: border-color 0.15s;
+    }
+    tbody td input:focus { border-color: #1a3a5c; background: #fff; }
+    .sl-cell { width: 42px; text-align: center; color: #6b7c93; font-weight: 600; font-size: 13px; }
+    .amt-cell { text-align: right; font-weight: 700; color: #1a3a5c; font-size: 14px; padding-right: 6px; }
+    .del-btn {
+      background: none; border: none; cursor: pointer;
+      font-size: 17px; color: #cc3333;
+      padding: 3px 6px; border-radius: 6px; transition: background 0.12s;
+    }
+    .del-btn:hover { background: #fce8e8; }
+    tfoot tr { background: #eef5fb; }
+    tfoot td { padding: 11px 8px; font-size: 14px; font-weight: 700; }
+    .total-label { text-align: right; color: #1a3a5c; padding-right: 10px; }
+    .total-value { text-align: right; color: #1a3a5c; font-size: 17px; font-weight: 800; padding-right: 6px; }
+
+    /* BUTTONS */
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-add {
+      background: #e6f1fb; color: #1a3a5c;
+      border: 1.5px dashed #4a90d0; border-radius: 9px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .btn-add:hover { background: #cfe3f5; }
+    .btn-done {
+      margin-left: auto;
+      background: #1a7a3a; color: #fff;
+      border: none; border-radius: 9px;
+      padding: 12px 32px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: background 0.15s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-done:hover { background: #145c2c; }
+    .btn-clear {
+      background: #fff; color: #cc3333;
+      border: 1.5px solid #f5b5b5; border-radius: 9px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .btn-clear:hover { background: #fce8e8; }
+
+    /* SUMMARY */
+    .summary-box {
+      background: #1a3a5c; border-radius: 14px; padding: 20px 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; margin-top: 20px;
+    }
+    .s-val { font-size: 22px; font-weight: 800; color: #f5a623; }
+    .s-lbl { font-size: 11px; color: #a8c4e0; margin-top: 2px; letter-spacing: 0.8px; text-transform: uppercase; }
+
+    footer {
+      background: #1a3a5c; padding: 13px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-text  { font-size: 12px; color: #a8c4e0; }
+    .footer-badge { background: #f5a623; color: #1a3a5c; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="back-btn" href="index.html" title="Back">&#8592;</a>
+  <div class="logo-box">🖨</div>
+  <div>
+    <div class="brand-name">City Xerox</div>
+    <div class="brand-sub">Business Solutions</div>
+  </div>
+  <div class="doc-badge">NEW QUOTATION</div>
+</header>
+
+<main>
+
+  <!-- Customer + Date -->
+  <div class="section-card">
+    <div class="section-heading"><span>🧾</span> Quotation Details</div>
+    <div class="form-row">
+      <div>
+        <label>Customer Name</label>
+        <input type="text" id="customerName" placeholder="Enter customer name" />
+      </div>
+      <div>
+        <label>Date</label>
+        <input type="date" id="quoteDate" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Items Table -->
+  <div class="section-card">
+    <div class="section-heading"><span>📋</span> Item Details</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:42px; text-align:center;">S.NO</th>
+            <th style="min-width:160px;">Particulars</th>
+            <th style="width:72px;">Page</th>
+            <th style="width:72px;">Qty.</th>
+            <th style="width:90px;">Rate</th>
+            <th style="width:100px; text-align:right;">Amount RS.</th>
+            <th style="width:34px;"></th>
+          </tr>
+        </thead>
+        <tbody id="itemBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" class="total-label">Total</td>
+            <td class="total-value" id="grandTotal">₹0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-add" onclick="addRow()">＋ Add Row</button>
+      <button class="btn-clear" onclick="clearAll()">🗑 Clear All</button>
+      <button class="btn-done" onclick="saveDone()">✔ Done</button>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-box">
+    <div style="text-align:center"><div class="s-val" id="sum-items">0</div><div class="s-lbl">Items</div></div>
+    <div style="text-align:center"><div class="s-val" id="sum-pages">0</div><div class="s-lbl">Total Pages</div></div>
+    <div style="text-align:center"><div class="s-val" id="sum-qty">0</div><div class="s-lbl">Total Qty</div></div>
+    <div style="text-align:center"><div class="s-val" id="sum-total">₹0.00</div><div class="s-lbl">Grand Total</div></div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="footer-text">© 2026 City Xerox. All rights reserved.</span>
+  <span class="footer-badge">v1.0</span>
+</footer>
+
+<script>
+  let rowCount = 0;
+
+  function addRow() {
+    rowCount++;
+    const rid = rowCount;
+    const tr = document.createElement('tr');
+    tr.id = 'row-' + rid;
+    tr.innerHTML = `
+      <td class="sl-cell">${rid}</td>
+      <td><input type="text" placeholder="Particulars" /></td>
+      <td><input type="number" min="0" value="0" oninput="calc(this)" /></td>
+      <td><input type="number" min="0" value="1" oninput="calc(this)" /></td>
+      <td><input type="number" min="0" step="0.01" value="0" oninput="calc(this)" /></td>
+      <td class="amt-cell" id="amt-${rid}">₹0.00</td>
+      <td><button class="del-btn" onclick="delRow('row-${rid}')">✕</button></td>
+    `;
+    document.getElementById('itemBody').appendChild(tr);
+    calcTotals();
+  }
+
+  function calc(input) {
+    const tr = input.closest('tr');
+    const nums = tr.querySelectorAll('input[type="number"]');
+    const pages = parseFloat(nums[0].value) || 0;
+    const qty   = parseFloat(nums[1].value) || 0;
+    const rate  = parseFloat(nums[2].value) || 0;
+    const amt   = pages * qty * rate;
+    const id    = tr.id.split('-')[1];
+    document.getElementById('amt-' + id).textContent = '₹' + amt.toFixed(2);
+    calcTotals();
+  }
+
+  function calcTotals() {
+    let grand = 0, totalQty = 0, totalPages = 0;
+    const rows = document.querySelectorAll('#itemBody tr');
+    rows.forEach(tr => {
+      const nums = tr.querySelectorAll('input[type="number"]');
+      if (nums.length >= 3) {
+        const pages = parseFloat(nums[0].value) || 0;
+        const qty   = parseFloat(nums[1].value) || 0;
+        const rate  = parseFloat(nums[2].value) || 0;
+        totalPages += pages;
+        totalQty   += qty;
+        grand      += pages * qty * rate;
+      }
+    });
+    document.getElementById('grandTotal').textContent  = '₹' + grand.toFixed(2);
+    document.getElementById('sum-total').textContent   = '₹' + grand.toFixed(2);
+    document.getElementById('sum-items').textContent   = rows.length;
+    document.getElementById('sum-qty').textContent     = totalQty;
+    document.getElementById('sum-pages').textContent   = totalPages;
+  }
+
+  function delRow(id) {
+    document.getElementById(id)?.remove();
+    renumber(); calcTotals();
+  }
+
+  function renumber() {
+    document.querySelectorAll('#itemBody tr').forEach((tr, i) => {
+      tr.cells[0].textContent = i + 1;
+    });
+  }
+
+  function clearAll() {
+    if (confirm('Clear all rows?')) {
+      document.getElementById('itemBody').innerHTML = '';
+      rowCount = 0; calcTotals();
+    }
+  }
+
+  function saveDone() {
+    const customer = document.getElementById('customerName').value.trim();
+    const date     = document.getElementById('quoteDate').value;
+    if (!customer) { alert('Please enter Customer Name.'); return; }
+
+    const rows = [];
+    document.querySelectorAll('#itemBody tr').forEach((tr, i) => {
+      const txt  = tr.querySelector('input[type="text"]');
+      const nums = tr.querySelectorAll('input[type="number"]');
+      const pages = parseFloat(nums[0].value) || 0;
+      const qty   = parseFloat(nums[1].value) || 0;
+      const rate  = parseFloat(nums[2].value) || 0;
+      rows.push({
+        sl:          i + 1,
+        particulars: txt ? txt.value : '',
+        page:        pages,
+        qty,
+        rate,
+        amount:      pages * qty * rate
+      });
+    });
+
+    // Save to localStorage and open preview
+    const data = { customer, date, rows };
+    localStorage.setItem('cx_quotation', JSON.stringify(data));
+    window.location.href = 'preview.html';
+  }
+
+  // Defaults
+  document.getElementById('quoteDate').value = new Date().toISOString().split('T')[0];
+  addRow(); // 1 default row
+</script>
+</body>
+</html>

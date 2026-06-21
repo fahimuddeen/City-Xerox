@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>City Xerox – Business Solutions</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --navy:   #0a1628;
+      --navy2:  #0f2040;
+      --blue:   #1a3a5c;
+      --gold:   #f5a623;
+      --gold2:  #ffc94a;
+      --cyan:   #00d4ff;
+      --white:  #ffffff;
+      --glass:  rgba(255,255,255,0.06);
+      --glassborder: rgba(255,255,255,0.12);
+    }
+
+    html, body {
+      width:100%; height:100%;
+      overflow:hidden;
+      background: var(--navy);
+      font-family: 'Inter', sans-serif;
+      color: var(--white);
+    }
+
+    /* ── ANIMATED BACKGROUND ── */
+    .bg {
+      position:fixed; inset:0; z-index:0;
+      background: radial-gradient(ellipse at 20% 50%, #0d2a4a 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, #1a1040 0%, transparent 55%),
+                  radial-gradient(ellipse at 60% 80%, #0a2535 0%, transparent 50%),
+                  linear-gradient(135deg, #050d1a 0%, #0a1628 50%, #060e1f 100%);
+    }
+
+    /* ── GRID LINES ── */
+    .grid {
+      position:fixed; inset:0; z-index:1;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+
+    /* ── FLOATING ORBS ── */
+    .orb {
+      position:fixed; border-radius:50%; filter:blur(80px); z-index:1; pointer-events:none;
+    }
+    .orb1 { width:500px; height:500px; background:rgba(26,58,92,0.45); top:-150px; left:-100px; animation:orbFloat1 12s ease-in-out infinite; }
+    .orb2 { width:400px; height:400px; background:rgba(0,212,255,0.08); bottom:-100px; right:-80px; animation:orbFloat2 15s ease-in-out infinite; }
+    .orb3 { width:300px; height:300px; background:rgba(245,166,35,0.07); top:40%; left:60%; animation:orbFloat3 18s ease-in-out infinite; }
+
+    @keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+    @keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,-40px)} }
+    @keyframes orbFloat3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-25px)} }
+
+    /* ── PARTICLES ── */
+    .particles { position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+    .particle {
+      position:absolute; border-radius:50%;
+      background: var(--cyan); opacity:0;
+      animation: particleFloat linear infinite;
+    }
+    @keyframes particleFloat {
+      0%   { transform:translateY(110vh) scale(0); opacity:0; }
+      10%  { opacity:0.6; }
+      90%  { opacity:0.3; }
+      100% { transform:translateY(-10vh) scale(1); opacity:0; }
+    }
+
+    /* ── MAIN STAGE ── */
+    .stage {
+      position:fixed; inset:0; z-index:10;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      text-align:center; padding:24px;
+    }
+
+    /* ── LOGO ── */
+    .logo-wrap {
+      margin-bottom:36px;
+      animation: fadeDown 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .logo-ring {
+      width:110px; height:110px; border-radius:28px;
+      background: linear-gradient(135deg, #1a3a5c, #0f2040);
+      border:2px solid rgba(0,212,255,0.25);
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 18px;
+      position:relative;
+      box-shadow: 0 0 40px rgba(0,212,255,0.12), 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .logo-ring::before {
+      content:'';
+      position:absolute; inset:-1px; border-radius:28px;
+      background: conic-gradient(from 0deg, transparent 60%, rgba(0,212,255,0.4) 80%, var(--gold) 100%, transparent);
+      z-index:-1; animation: spinRing 4s linear infinite;
+    }
+    @keyframes spinRing { to { transform:rotate(360deg); } }
+
+    .logo-icon { font-size:52px; filter:drop-shadow(0 0 12px rgba(245,166,35,0.6)); }
+
+    .logo-name {
+      font-family:'Orbitron', sans-serif;
+      font-size:38px; font-weight:900;
+      letter-spacing:4px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold) 50%, var(--cyan) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+      text-shadow:none;
+    }
+    .logo-tagline {
+      font-size:11px; letter-spacing:5px; text-transform:uppercase;
+      color:rgba(168,196,224,0.7); margin-top:6px;
+      font-weight:300;
+    }
+
+    /* ── HEADLINE ── */
+    .headline-wrap {
+      margin-bottom:20px;
+      animation: fadeUp 1s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .headline {
+      font-size:clamp(20px, 3.5vw, 32px);
+      font-weight:700; line-height:1.25;
+      color:#fff;
+      text-shadow: 0 2px 20px rgba(0,212,255,0.15);
+    }
+    .headline em {
+      font-style:normal;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .sub {
+      margin-top:10px; font-size:14px; font-weight:300;
+      color:rgba(168,196,224,0.75); letter-spacing:0.5px; line-height:1.6;
+    }
+
+    /* ── STATS ROW ── */
+    .stats {
+      display:flex; gap:28px; justify-content:center;
+      margin-bottom:48px;
+      animation: fadeUp 1s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .stat-item { text-align:center; }
+    .stat-val { font-family:'Orbitron',sans-serif; font-size:22px; font-weight:700; color:var(--gold); }
+    .stat-lbl { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(168,196,224,0.55); margin-top:3px; }
+    .stat-div { width:1px; background:rgba(255,255,255,0.1); align-self:stretch; }
+
+    /* ── ENTER BUTTON ── */
+    .enter-wrap {
+      animation: fadeUp 1s 0.7s cubic-bezier(0.22,1,0.36,1) both;
+      display:flex; flex-direction:column; align-items:center; gap:18px;
+    }
+    .enter-label {
+      font-size:12px; letter-spacing:3px; text-transform:uppercase;
+      color:rgba(168,196,224,0.5); font-weight:300;
+    }
+
+    .btn-enter {
+      position:relative; cursor:pointer;
+      background:none; border:none; padding:0;
+      display:inline-block;
+    }
+    .btn-enter-inner {
+      position:relative; z-index:2;
+      display:flex; align-items:center; justify-content:center; gap:14px;
+      padding:20px 56px;
+      background: linear-gradient(135deg, #1a3a5c 0%, #0f2040 100%);
+      border:1.5px solid rgba(0,212,255,0.3);
+      border-radius:60px;
+      font-size:18px; font-weight:700; letter-spacing:3px;
+      text-transform:uppercase;
+      color:#fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 30px rgba(0,212,255,0.1), 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .btn-enter:hover .btn-enter-inner {
+      background: linear-gradient(135deg, var(--gold) 0%, #e09415 100%);
+      border-color:var(--gold);
+      color:#1a2a3a;
+      box-shadow: 0 0 50px rgba(245,166,35,0.35), 0 15px 50px rgba(0,0,0,0.4);
+      transform:translateY(-2px) scale(1.03);
+    }
+    .btn-enter:active .btn-enter-inner { transform:scale(0.98); }
+
+    /* Pulsing ring around button */
+    .btn-enter::before, .btn-enter::after {
+      content:'';
+      position:absolute; inset:-8px; border-radius:70px;
+      border:1px solid rgba(0,212,255,0.2);
+      animation:pulseRing 2.5s ease-out infinite;
+      pointer-events:none;
+    }
+    .btn-enter::after { animation-delay:1.25s; }
+    @keyframes pulseRing {
+      0%   { transform:scale(1); opacity:0.6; }
+      100% { transform:scale(1.18); opacity:0; }
+    }
+
+    .arrow-icon { font-size:20px; transition:transform 0.3s; }
+    .btn-enter:hover .arrow-icon { transform:translateX(4px); }
+
+    /* ── FOOTER ── */
+    .footer-strip {
+      position:fixed; bottom:0; left:0; right:0; z-index:10;
+      padding:14px 40px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-top:1px solid rgba(255,255,255,0.06);
+      background:rgba(10,22,40,0.7);
+      backdrop-filter:blur(10px);
+    }
+    .footer-left { font-size:12px; color:rgba(168,196,224,0.45); }
+    .footer-right { display:flex; gap:10px; align-items:center; }
+    .badge {
+      background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2);
+      color:var(--cyan); font-size:10px; font-weight:600;
+      padding:3px 10px; border-radius:20px; letter-spacing:0.8px;
+    }
+    .badge-gold {
+      background:rgba(245,166,35,0.15); border-color:rgba(245,166,35,0.3);
+      color:var(--gold);
+    }
+
+    /* ── PAGE TRANSITION ── */
+    .curtain {
+      position:fixed; inset:0; z-index:1000;
+      background: var(--navy);
+      transform:translateY(-100%);
+      pointer-events:none;
+    }
+    .curtain.drop {
+      animation: curtainDrop 0.7s cubic-bezier(0.77,0,0.18,1) forwards;
+    }
+    @keyframes curtainDrop {
+      0%   { transform:translateY(-100%); }
+      100% { transform:translateY(0%); }
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── SCANLINE ── */
+    .scanline {
+      position:fixed; inset:0; z-index:3; pointer-events:none;
+      background:repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+      );
+    }
+
+    /* ── CORNER DECORATIONS ── */
+    .corner { position:fixed; z-index:5; pointer-events:none; }
+    .corner-tl { top:20px; left:20px; }
+    .corner-tr { top:20px; right:20px; transform:scaleX(-1); }
+    .corner-bl { bottom:56px; left:20px; transform:scaleY(-1); }
+    .corner-br { bottom:56px; right:20px; transform:scale(-1,-1); }
+    .corner svg { display:block; }
+  </style>
+</head>
+<body>
+
+  <!-- BG Layers -->
+  <div class="bg"></div>
+  <div class="grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="particles" id="particles"></div>
+  <div class="scanline"></div>
+
+  <!-- Corner Decorations -->
+  <div class="corner corner-tl">
+    <svg width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 48 L2 2 L48 2" stroke="rgba(0,212,255,0.3)" stroke-width="1.5" fill="none"/>
+      <circle cx="2" cy="2" r="3" fill="rgba(0,212,255,0.5)"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg width="50" height="50" fill="none">
+      <path d="M2 48 L2 2 L48 2" stroke="rgba(0,212,255,0.3)" stroke-width="1.5" fill="none"/>
+      <circle cx="2" cy="2" r="3" fill="rgba(0,212,255,0.5)"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg width="50" height="50" fill="none">
+      <path d="M2 48 L2 2 L48 2" stroke="rgba(245,166,35,0.3)" stroke-width="1.5" fill="none"/>
+      <circle cx="2" cy="2" r="3" fill="rgba(245,166,35,0.5)"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg width="50" height="50" fill="none">
+      <path d="M2 48 L2 2 L48 2" stroke="rgba(245,166,35,0.3)" stroke-width="1.5" fill="none"/>
+      <circle cx="2" cy="2" r="3" fill="rgba(245,166,35,0.5)"/>
+    </svg>
+  </div>
+
+  <!-- Page Transition Curtain -->
+  <div class="curtain" id="curtain"></div>
+
+  <!-- Main Content -->
+  <div class="stage">
+
+    <div class="logo-wrap">
+      <div class="logo-ring">
+        <div class="logo-icon">🖨️</div>
+      </div>
+      <div class="logo-name">CITY XEROX</div>
+      <div class="logo-tagline">ALL PRINTS AVAILABLE</div>
+    </div>
+
+    <div class="headline-wrap">
+      <div class="headline"><em>Quotations</em><br>with Instant Calculations</div>
+      <div class="sub">Made My Fahim </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-val">(>.<)</div>
+        <div class="stat-lbl">EASY</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-val">(>!<)</div>
+        <div class="stat-lbl">No Manual Errors
+        </div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-val">(>^<)</div>
+        <div class="stat-lbl">No Tension for City Boyzzz</div>
+      </div>
+    </div>
+
+    <div class="enter-wrap">
+      <div class="enter-label">CLICK TO ENTER !!!</div>
+      <button class="btn-enter" onclick="enterSite()">
+        <div class="btn-enter-inner">
+          ENTER &nbsp;<span class="arrow-icon">→</span>
+        </div>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-strip">
+    <span class="footer-left">© 2026 City Xerox · All rights reserved</span>
+    <div class="footer-right">
+      <span class="badge">LIVE</span>
+      <span class="badge badge-gold">v1.0</span>
+    </div>
+  </div>
+
+  <script>
+    // ── Generate particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 3 + 1;
+      p.style.cssText = `
+        left: ${Math.random()*100}%;
+        width: ${size}px; height: ${size}px;
+        animation-duration: ${8 + Math.random()*14}s;
+        animation-delay: ${Math.random()*12}s;
+        opacity: 0;
+      `;
+      // alternate gold and cyan
+      p.style.background = i % 3 === 0 ? '#f5a623' : i % 3 === 1 ? '#00d4ff' : '#ffffff';
+      container.appendChild(p);
+    }
+
+    // ── Enter button
+    function enterSite() {
+      const curtain = document.getElementById('curtain');
+      curtain.classList.add('drop');
+      setTimeout(() => { window.location.href = 'Form.html'; }, 680);
+    }
+
+    // ── Keyboard Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') enterSite();
+    });
+  </script>
+
+</body>
+</html>

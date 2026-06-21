@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>City Xerox – Quotation Preview</title>
+  <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    background:
+        radial-gradient(circle at top right,#dceeff 0%,transparent 35%),
+        radial-gradient(circle at bottom left,#d6e8ff 0%,transparent 35%),
+        linear-gradient(to bottom,#eef6ff,#dfefff);
+}
+
+/* Action Bar */
+.action-bar{
+    width:100%;
+    height:80px;
+
+    background:#183c66;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 35px;
+    box-sizing:border-box;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+/* Back Arrow */
+.ab-back{
+    width:120px;
+    color:#fff;
+    text-decoration:none;
+    font-size:32px;
+    font-weight:bold;
+
+    display:flex;
+    align-items:center;
+}
+
+/* Center Section */
+.ab-center{
+    flex:1;
+    text-align:center;
+}
+
+.ab-title{
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    line-height:1;
+}
+
+.ab-sub{
+    color:#d8e5f2;
+    font-size:14px;
+    margin-top:4px;
+}
+
+/* Print Button */
+.btn-print{
+    min-width:220px;
+    height:52px;
+
+    padding:0 28px;
+
+    border:none;
+    border-radius:6px;
+
+    background:#f5ad1b;
+    color:#000;
+
+    font-size:16px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    white-space:nowrap;
+}
+
+.btn-print:hover{
+    transform:translateY(-1px);
+}
+
+/* Left */
+.ab-back{
+    color:white;
+    text-decoration:none;
+    font-size:28px;
+    font-weight:bold;
+    width:120px;
+}
+
+/* Center */
+.ab-center{
+    flex:1;
+    text-align:center;
+}
+
+.ab-title{
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    line-height:1.2;
+}
+
+.ab-sub{
+    color:#d9e6f2;
+    font-size:13px;
+}
+
+/* Right */
+.btn-print{
+    width:180px;
+    height:45px;
+
+    border:none;
+    cursor:pointer;
+
+    background:#f6ad1b;
+    color:#000;
+
+    font-size:16px;
+    font-weight:bold;
+}
+
+.action-inner{
+    max-width:1200px;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    padding:0 30px;
+}
+.ab-back{
+    color:white;
+    text-decoration:none;
+    font-size:20px;
+}
+
+.ab-title{
+    color:white;
+    font-weight:bold;
+}
+
+.ab-sub{
+    color:#cdd9e5;
+    font-size:12px;
+}
+
+.btn-print{
+    margin-left:auto;
+    padding:10px 20px;
+    border:none;
+    background:#f5a623;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Paper */
+.paper-wrap{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    padding:20px 0;
+}
+
+.paper{
+    width:210mm;
+    height:297mm;
+
+    background:#fff;
+
+    border:0.8mm solid #000;
+
+    box-sizing:border-box;
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    box-shadow:
+        0 0 10px rgba(0,0,0,0.15),
+        0 0 25px rgba(0,80,200,0.15);
+}
+.footer-img{
+    width:100%;
+    display:block;
+    margin:0;
+    padding:0;
+}
+/* Header & Footer Images */
+.header-img,
+.footer-img{
+    width:100%;
+    display:block;
+}
+
+/* Content Area */
+.content-area{
+    margin-left:1cm;
+    margin-right:1cm;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+/* Date */
+.date-row{
+    text-align:right;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+/* Title */
+.q-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* Table */
+.q-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.q-table th,
+.q-table td{
+    border:1px solid #555;
+    padding:8px;
+}
+
+.q-table th{
+    text-align:center;
+}
+
+.center{
+    text-align:center;
+}
+
+.right{
+    text-align:right;
+}
+
+.total-row td{
+    font-weight:bold;
+}
+
+/* Empty Rows */
+.spacer-row td{
+    height:35px;
+}
+
+/* Print */
+@media print{
+
+    .action-bar{
+        display:none;
+    }
+
+    body{
+        background:white;
+    }
+
+    .paper-wrap{
+        padding:0;
+    }
+
+    .paper{
+        border:none;
+    }
+
+    @page{
+        size:A4;
+        margin:0;
+    }
+}
+@media print{
+
+    @page{
+        size:A4;
+        margin:0;
+    }
+
+    body{
+        margin:0;
+    }
+
+    .paper{
+        width:210mm;
+        min-height:297mm;
+        border:0.8mm solid #000;
+        box-sizing:border-box;
+    }
+
+    .action-bar{
+        display:none;
+    }
+}
+.quotation-fieldset{
+    border:1px solid #000;
+    padding:15px;
+    margin-top:10px;
+}
+
+.quotation-legend{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    padding:0 15px;
+    margin:auto;
+}
+.quotation-legend{
+    margin:auto;
+    padding:0 20px;
+    font-size:20px;
+    font-weight:bold;
+}
+@page{
+    size:A4;
+    margin:0;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+}
+
+body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+
+    background:
+        radial-gradient(circle at top right,#dceeff 0%,transparent 35%),
+        radial-gradient(circle at bottom left,#d6e8ff 0%,transparent 35%),
+        linear-gradient(to bottom,#eef6ff,#dfefff);
+
+    overflow-x:auto;
+}
+.paper{
+    width:210mm;
+    height:297mm; /* NOT min-height */
+    border:0.8mm solid #000;
+    box-sizing:border-box;
+    overflow:hidden;
+    position:relative;
+}
+.paper{
+    display:flex;
+    flex-direction:column;
+}
+
+.content-area{
+    flex:1;
+    margin-left:1cm;
+    margin-right:1cm;
+}
+
+.footer-img{
+    width:100%;
+    display:block;
+    margin-top:auto;
+}
+.paper{
+    width:210mm;
+    height:297mm;
+    margin:0 auto;
+
+    background:#fff;
+    border:0.8mm solid #000;
+
+    box-sizing:border-box;
+    overflow:hidden;
+
+    box-shadow:
+        0 0 12px rgba(0,0,0,.15),
+        0 0 25px rgba(0,80,200,.15);
+}
+</style>
+</head>
+<body>
+
+<!-- ACTION BAR (hidden on print) -->
+<div class="action-bar">
+
+    <a class="ab-back" href="quotation.html">
+        &#8592;
+    </a>
+
+    <div class="ab-center">
+        <div class="ab-title">QUOTATION PREVIEW</div>
+        <div class="ab-sub">CHECK ONCE BEFORE PRINTING GUYSS</div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">
+        🖨 PRINT / SAVE PDF
+    </button>
+
+</div>
+
+<!-- PAPER -->
+<div class="paper-wrap">
+<div class="paper">
+
+    <img src="Quotation Top.png" class="header-img">
+
+    <div class="content-area">
+
+        <div class="date-row">
+            DATE: <span id="print-date"></span>
+        </div>
+<fieldset class="quotation-fieldset">
+
+    <legend class="quotation-legend">
+        QUOTATION
+    </legend>
+
+    <table class="q-table">
+        <table class="q-table">
+            <thead>
+                <tr>
+                    <th style="width:56px;">S.NO</th>
+                    <th>Particulars</th>
+                    <th style="width:70px;">Page</th>
+                    <th style="width:70px;">Qty.</th>
+                    <th style="width:70px;">Rate</th>
+                    <th style="width:100px;">Amount RS.</th>
+                </tr>
+            </thead>
+
+            <tbody id="print-body"></tbody>
+
+            <tbody id="spacer-body"></tbody>
+
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="5" class="right">Total</td>
+                    <td class="right" id="print-total">₹0.00</td>
+                </tr>
+            </tfoot>
+        </table>
+</fieldset>
+    </div>
+
+    <img src="Quotation bottom.png" class="footer-img">
+
+</div>
+</div><!-- /paper-wrap -->
+
+<script>
+  const data = JSON.parse(localStorage.getItem('cx_quotation') || 'null');
+
+  if (!data) {
+    alert('No quotation data found. Redirecting back to form.');
+    window.location.href = 'quotation.html';
+  } else {
+    // Date
+    const d = data.date ? new Date(data.date + 'T00:00:00') : new Date();
+    document.getElementById('print-date').textContent =
+      d.toLocaleDateString('en-IN', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+    // Rows
+    const tbody = document.getElementById('print-body');
+    let grand = 0;
+    data.rows.forEach((r, i) => {
+      grand += r.amount;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="center">${r.sl}</td>
+        <td style="padding-left:10px">${r.particulars}</td>
+        <td class="center">${r.page || ''}</td>
+        <td class="center">${r.qty}</td>
+        <td class="center">${r.rate.toFixed(2)}</td>
+        <td class="right">${r.amount.toFixed(2)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Spacer rows to make table look full (min 12 visible rows)
+    const spacerCount = Math.max(0, 12 - data.rows.length);
+    const sb = document.getElementById('spacer-body');
+    for (let i = 0; i < spacerCount; i++) {
+      const tr = document.createElement('tr');
+      tr.className = 'spacer-row';
+      tr.innerHTML = '<td></td><td></td><td></td><td></td><td></td><td></td>';
+      sb.appendChild(tr);
+    }
+
+    document.getElementById('print-total').textContent = '₹' + grand.toFixed(2);
+  }
+</script>
+</body>
+</html>
